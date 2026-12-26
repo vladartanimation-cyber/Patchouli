@@ -8,6 +8,7 @@ import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.phys.Vec3;
 
 // Code adapted from EnderIO
 public final class MultiblockPiPRenderer extends PictureInPictureRenderer<MultiblockPiPRenderState> {
@@ -25,10 +26,10 @@ public final class MultiblockPiPRenderer extends PictureInPictureRenderer<Multib
 	protected void renderToTexture(MultiblockPiPRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
 		poseStack.pushPose();
 		poseStack.mulPose(renderState.viewMatrix());
-		Minecraft.getInstance().gameRenderer.getLighting().setupFor(Lighting.Entry.ITEMS_3D);
+		Minecraft.getInstance().gameRenderer.lighting().setupFor(Lighting.Entry.ITEMS_3D);
 		for (var block : renderState.multiblock()) {
 			poseStack.pushPose();
-			poseStack.translate(block.pos().getCenter());
+			poseStack.translate(Vec3.atCenterOf(block.pos()));
 			block.blockModelRenderState().submit(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}
