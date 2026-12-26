@@ -1,6 +1,7 @@
 package vazkii.patchouli.neoforge.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.api.distmarker.Dist;
@@ -8,9 +9,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import vazkii.patchouli.api.PatchouliAPI;
 import vazkii.patchouli.client.base.*;
@@ -68,15 +70,15 @@ public class NeoForgeClientInitializer {
 			e.addListener(BookContentResourceListenerLoader.ID, BookContentResourceListenerLoader.INSTANCE);
 			e.addListener(BookReloadHook.ID, BookReloadHook.INSTANCE);
 		});
-		modBus.addListener((RegisterRangeSelectItemModelPropertyEvent e) -> {
-			e.register(BookCompletionModelProperty.ID, BookCompletionModelProperty.MAP_CODEC);
+		modBus.addListener((RegisterEvent e) -> {
+			e.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE,
+					BookCompletionModelProperty.ID, () -> BookCompletionModelProperty.MAP_CODEC);
+			e.register(ClientRegistries.ITEM_MODEL_TYPE,
+					BookModel.Unbaked.ID, () -> BookModel.Unbaked.MAP_CODEC);
 		});
-		modBus.addListener((RegisterItemModelsEvent e) -> {
-			e.register(BookModel.Unbaked.ID, BookModel.Unbaked.MAP_CODEC);
-		});
-		modBus.addListener((RegisterGuiLayersEvent e) -> {
-			e.registerAbove(VanillaGuiLayers.CROSSHAIR, BookOverlayHud.ID, BookOverlayHud::extractRenderState);
-			e.registerBelow(VanillaGuiLayers.BOSS_OVERLAY, MultiblockProgressHud.ID, MultiblockProgressHud::extractRenderState);
+		modBus.addListener((RegisterHudLayersEvent e) -> {
+			e.registerAbove(VanillaHudLayers.CROSSHAIR, BookOverlayHud.ID, BookOverlayHud::extractRenderState);
+			e.registerBelow(VanillaHudLayers.BOSS_OVERLAY, MultiblockProgressHud.ID, MultiblockProgressHud::extractRenderState);
 		});
 		modBus.addListener((RegisterPictureInPictureRenderersEvent e) -> {
 			e.register(MultiblockPiPRenderState.class, MultiblockPiPRenderer::new);
