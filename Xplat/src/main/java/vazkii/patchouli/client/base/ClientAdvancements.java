@@ -4,11 +4,11 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -59,7 +59,7 @@ public class ClientAdvancements {
 	}
 
 	public static void sendBookToast(Book book) {
-		ToastManager gui = Minecraft.getInstance().getToastManager();
+		ToastManager gui = Minecraft.getInstance().gui.toastManager();
 		if (gui.getToast(LexiconToast.class, book) == null) {
 			gui.addToast(new LexiconToast(book));
 		}
@@ -82,7 +82,7 @@ public class ClientAdvancements {
 
 		@Override
 		public void extractRenderState(GuiGraphicsExtractor graphics, Font font, long l) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE, 0, 0, width(), height());
+			graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_SPRITE, 0, 0, width(), height());
 
 			graphics.text(font, Component.translatable(book.name), 30, 7, 0xfff000f0, false);
 			graphics.text(font, Component.translatable("patchouli.gui.lexicon.toast.info"), 30, 17, 0xffffffff, false);
