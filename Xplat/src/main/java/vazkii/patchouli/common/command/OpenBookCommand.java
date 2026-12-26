@@ -6,7 +6,7 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.resources.Identifier;
@@ -22,7 +22,7 @@ import java.util.Collection;
 
 public class OpenBookCommand {
 	private static final SuggestionProvider<CommandSourceStack> BOOK_ID_SUGGESTER =
-			(ctx, builder) -> SharedSuggestionProvider.suggestResource(
+			(ctx, builder) -> SuggestionContext.suggestResource(
 					BookRegistry.INSTANCE.books.keySet(), builder);
 
 	public static void register(CommandDispatcher<CommandSourceStack> disp) {
