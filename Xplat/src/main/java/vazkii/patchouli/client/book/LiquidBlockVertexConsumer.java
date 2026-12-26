@@ -55,6 +55,11 @@ public record LiquidBlockVertexConsumer(VertexConsumer prior, PoseStack pose, Bl
 	}
 
 	@Override
+	public VertexConsumer setUv3(float u, float v) {
+		return prior.setUv3(u, v);
+	}
+
+	@Override
 	public VertexConsumer setLineWidth(float v) {
 		return prior.setLineWidth(v);
 	}
