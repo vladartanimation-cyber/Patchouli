@@ -7,6 +7,7 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -17,7 +18,6 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -49,6 +49,7 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 import java.util.function.Predicate;
+import java.net.URI;
 
 public abstract class GuiBook extends Screen {
 
@@ -123,7 +124,10 @@ public abstract class GuiBook extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		float partialTicks = graphics.partialTicks();
 		graphics.pose().pushMatrix();
 		if (scaleFactor != 1) {
 			graphics.pose().scale(scaleFactor, scaleFactor);
@@ -145,7 +149,7 @@ public abstract class GuiBook extends Screen {
 		drawForegroundElements(graphics, mouseX, mouseY, partialTicks);
 		graphics.pose().popMatrix();
 
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 
 		IXplatAbstractions.INSTANCE.fireDrawBookScreen(this.book.id, this, mouseX, mouseY, partialTicks, graphics);
 
@@ -153,7 +157,7 @@ public abstract class GuiBook extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {}
+	public void extractBackground(GuiGraphicsExtractor graphics) {}
 
 	public void addBookmarkButtons() {
 		removeDrawablesIf((b) -> b instanceof GuiButtonBookBookmark);
@@ -243,7 +247,7 @@ public abstract class GuiBook extends Screen {
 				tooltip.add(t);
 				targetPage = provider;
 			}
-			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
 		} else if (tooltip != null && !tooltip.isEmpty()) {
 			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
 		}
@@ -256,7 +260,7 @@ public abstract class GuiBook extends Screen {
 	}
 
 	public static void drawFromTexture(GuiGraphicsExtractor graphics, Book book, int x, int y, int u, int v, int w, int h, int c) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, book.bookTexture, x, y, u, v, w, h, 512, 256, c);
+		graphics.blit(GuiPipeline.TEXTURED, book.bookTexture, x, y, u, v, w, h, 512, 256, c);
 	}
 
 	public static void drawFromTexture(GuiGraphicsExtractor graphics, Book book, int x, int y, int u, int v, int w, int h) {
@@ -568,12 +572,12 @@ public abstract class GuiBook extends Screen {
 
 	public static void openWebLink(Screen prevScreen, String address) {
 		var mc = Minecraft.getInstance();
-		mc.setScreen(new ConfirmLinkScreen(yes -> {
+		mc.gui.setScreen(new ConfirmLinkScreen(yes -> {
 			if (yes) {
-				Util.getPlatform().openUri(address);
+				Util.getPlatform().openUri(URI.create(address));
 			}
 
-			mc.setScreen(prevScreen);
+			mc.gui.setScreen(prevScreen);
 		}, address, false));
 	}
 
