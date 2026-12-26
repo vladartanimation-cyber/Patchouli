@@ -2,6 +2,7 @@ package vazkii.patchouli.client.book.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import vazkii.patchouli.mixin.client.AccessorScreen;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -31,13 +32,15 @@ public class GuiBookWriter extends GuiBook {
 	public void init() {
 		super.init();
 
-		this.text = addRenderableOnly(new BookTextRenderer(this, Component.translatable("patchouli.gui.lexicon.editor.info"), LEFT_PAGE_X, TOP_PADDING + 20));
+		this.text = new BookTextRenderer(this, Component.translatable("patchouli.gui.lexicon.editor.info"), LEFT_PAGE_X, TOP_PADDING + 20);
+		((AccessorScreen) (Object) this).getRenderables().add(this.text);
 		this.textfield = addRenderableWidget(new EditBox(font, 15, FULL_HEIGHT - 40, PAGE_WIDTH, 20, textfield, Component.empty()));
 		this.textfield.setMaxLength(Integer.MAX_VALUE);
 		if (this.textfield.getValue().isEmpty()) {
 			this.textfield.setValue(savedText);
 		}
-		this.editableText = addRenderableOnly(new BookTextRenderer(this, Component.literal(""), RIGHT_PAGE_X, TOP_PADDING + (drawHeader ? 22 : -4)));
+		this.editableText = new BookTextRenderer(this, Component.literal(""), RIGHT_PAGE_X, TOP_PADDING + (drawHeader ? 22 : -4));
+		((AccessorScreen) (Object) this).getRenderables().add(this.editableText);
 
 		addRenderableWidget(new GuiButtonBook(this, bookLeft + 115, bookTop + PAGE_HEIGHT - 36, 330, 9, 11, 11, this::handleToggleHeaderButton, Component.translatable("patchouli.gui.lexicon.button.toggle_mock_header")));
 		refreshText();
