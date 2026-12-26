@@ -4,8 +4,8 @@ import com.google.gson.annotations.SerializedName;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
@@ -126,7 +126,7 @@ public class PageMultiblock extends PageWithText {
 				graphics.enableScissor(0, 0, WIDTH, HEIGHT);
 
 				if (debug) {
-					graphics.fill(RenderPipelines.GUI, -10, -10, WIDTH + 10, HEIGHT + 10, 0xFF000000);
+					graphics.fill(GuiPipeline.DEFAULT, -10, -10, WIDTH + 10, HEIGHT + 10, 0xFF000000);
 				}
 
 				graphics.pose().pushMatrix();
