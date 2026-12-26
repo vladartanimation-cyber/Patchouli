@@ -137,7 +137,7 @@ public class PageMultiblock extends PageWithText {
 				graphics.pose().popMatrix();
 
 				if (debug) {
-					graphics.fill(RenderPipelines.GUI, Math.round(offsetX - 1), Math.round(offsetY - 1), Math.round(offsetX + 1), Math.round(offsetY + 1), 0xFFFF0000);
+					graphics.fill(GuiPipeline.DEFAULT, Math.round(offsetX - 1), Math.round(offsetY - 1), Math.round(offsetX + 1), Math.round(offsetY + 1), 0xFFFF0000);
 				}
 
 				graphics.disableScissor();
