@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
@@ -120,7 +119,7 @@ public final class TooltipHandler {
 			@Nullable ScreenRectangle scissorArea) implements GuiElementRenderState {
 
 		TooltipRenderState(Matrix3x2f pose, int cx, int cy, float angle, float r) {
-			this(GuiPipeline.of(() -> RenderPipelines.SUNRISE_SUNSET), TextureSetup.noTexture(), new Matrix3x2f(pose), cx, cy, angle, r, getBounds((int) (cx - r - 2), (int) (cy - r - 2), (int) (cx + r + 2), (int) (cy + r + 2), pose), null);
+			this(GuiPipeline.DEFAULT, TextureSetup.noTexture(), new Matrix3x2f(pose), cx, cy, angle, r, getBounds((int) (cx - r - 2), (int) (cy - r - 2), (int) (cx + r + 2), (int) (cy + r + 2), pose), null);
 		}
 
 		@Override
