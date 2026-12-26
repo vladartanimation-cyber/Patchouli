@@ -173,7 +173,7 @@ public class VariableAssigner {
 
 	private static IVariable stacks(IVariable arg, HolderLookup.Provider registries) {
 		return IVariable.from(arg.as(Ingredient.class).display().resolveForStacks(ContextMap.builder()
-				.set(SlotDisplayContext.REGISTRIES, registries)
+				.set(SlotDisplayContext.REGISTRIES, (net.minecraft.core.RegistryAccess) registries)
 				.buildAndValidate(SlotDisplayContext.CONTEXT)).toArray(new ItemStack[0]), registries);
 	}
 
