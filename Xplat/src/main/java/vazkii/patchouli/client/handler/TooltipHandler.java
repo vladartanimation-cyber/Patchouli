@@ -1,15 +1,15 @@
 package vazkii.patchouli.client.handler;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
@@ -36,7 +36,7 @@ public final class TooltipHandler {
 		int tooltipX = mouseX;
 		int tooltipY = mouseY - 4;
 
-		if (mc.player != null && !(mc.screen instanceof GuiBook)) {
+		if (mc.player != null && !(mc.gui.screen() instanceof GuiBook)) {
 			int lexSlot = -1;
 			ItemStack lexiconStack = ItemStack.EMPTY;
 			Pair<BookEntry, Integer> lexiconEntry = null;
@@ -109,7 +109,7 @@ public final class TooltipHandler {
 	}
 
 	private record TooltipRenderState(
-			RenderPipeline pipeline,
+			GuiPipeline pipeline,
 			TextureSetup textureSetup,
 			Matrix3x2f pose,
 			int cx,
@@ -120,7 +120,7 @@ public final class TooltipHandler {
 			@Nullable ScreenRectangle scissorArea) implements GuiElementRenderState {
 
 		TooltipRenderState(Matrix3x2f pose, int cx, int cy, float angle, float r) {
-			this(RenderPipelines.SUNRISE_SUNSET, TextureSetup.noTexture(), new Matrix3x2f(pose), cx, cy, angle, r, getBounds((int) (cx - r - 2), (int) (cy - r - 2), (int) (cx + r + 2), (int) (cy + r + 2), pose), null);
+			this(GuiPipeline.of(() -> RenderPipelines.SUNRISE_SUNSET), TextureSetup.noTexture(), new Matrix3x2f(pose), cx, cy, angle, r, getBounds((int) (cx - r - 2), (int) (cy - r - 2), (int) (cx + r + 2), (int) (cy + r + 2), pose), null);
 		}
 
 		@Override
