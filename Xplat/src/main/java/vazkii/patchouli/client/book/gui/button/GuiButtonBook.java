@@ -32,7 +32,7 @@ public class GuiButtonBook extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		active = displayCondition.get();
 		if (!active) {
 			return;
