@@ -21,12 +21,12 @@ public class GuiButtonBookMarkRead extends GuiButtonBook {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		int px = getX() + 1;
 		int py = (int) (getY() + 0.5);
 		GuiBook.drawFromTexture(graphics, book, getX(), getY(), 285, 160, 13, 10);
 		GuiBook.drawFromTexture(graphics, book, px, py, u, v, width, height);
-		if (isHoveredOrFocused()) {
+		if (isHighlighted()) {
 			GuiBook.drawFromTexture(graphics, book, px, py, u + 11, v, width, height);
 			parent.setTooltip(getTooltipLines());
 		}
