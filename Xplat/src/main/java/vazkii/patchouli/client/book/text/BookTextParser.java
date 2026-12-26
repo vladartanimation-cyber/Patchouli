@@ -231,7 +231,7 @@ public class BookTextParser {
 		text.visit((style, string) -> {
 			spans.addAll(processCommands(expandMacros(string), state, style));
 			return Optional.empty();
-		}, baseStyle);
+		}, baseStyle, baseStyle);
 		return spans;
 	}
 
