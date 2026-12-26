@@ -1,7 +1,6 @@
 pluginManagement {
     plugins {
         id 'net.neoforged.moddev' version mdg_version apply false
-        id 'net.fabricmc.fabric-loom' version loom_version apply false
     }
     repositories {
         maven {
@@ -22,4 +21,4 @@ plugins {
 }
 
 rootProject.name = 'Patchouli'
-include("Xplat", "Fabric", "NeoForge")
+include("Xplat", "NeoForge")
