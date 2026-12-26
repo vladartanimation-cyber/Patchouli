@@ -1,7 +1,7 @@
 package vazkii.patchouli.client.book.page;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.recipebook.PlaceRecipeHelper;
 import net.minecraft.util.context.ContextMap;
@@ -23,13 +23,13 @@ public class PageCrafting extends PageDoubleRecipeRegistry<Recipe<?>, RecipeDisp
 
 	@Override
 	protected void drawRecipe(GuiGraphicsExtractor graphics, RecipeDisplay recipe, ContextMap context, int recipeX, int recipeY, int mouseX, int mouseY, boolean second) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, book.craftingTexture, recipeX - 2, recipeY - 2, 0, 0, 100, 62, 128, 256, 0xffffffff);
+		graphics.blit(GuiPipeline.TEXTURED, book.craftingTexture, recipeX - 2, recipeY - 2, 0, 0, 100, 62, 128, 256, 0xffffffff);
 
 		boolean shaped = recipe instanceof ShapedRecipe;
 		if (!shaped) {
 			int iconX = recipeX + 62;
 			int iconY = recipeY + 2;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, book.craftingTexture, iconX, iconY, 0, 64, 11, 11, 128, 256);
+			graphics.blit(GuiPipeline.TEXTURED, book.craftingTexture, iconX, iconY, 0, 64, 11, 11, 128, 256);
 			if (parent.isMouseInRelativeRange(mouseX, mouseY, iconX, iconY, 11, 11)) {
 				parent.setTooltip(Component.translatable("patchouli.gui.lexicon.shapeless"));
 			}
