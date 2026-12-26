@@ -4,6 +4,7 @@ import com.google.gson.annotations.SerializedName;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 
