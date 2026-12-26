@@ -42,13 +42,13 @@ public class GuiButtonCategory extends Button {
 	@Override
 	protected void extractContents(GuiGraphicsExtractor graphics) {
 		if (active) {
-			if (isHoveredOrFocused()) {
+			if (isHighlighted()) {
 				timeHovered = Math.min(ANIM_TIME, timeHovered + ClientTicker.delta);
 			} else {
 				timeHovered = Math.max(0, timeHovered - ClientTicker.delta);
 			}
 
-			float time = Math.max(0, Math.min(ANIM_TIME, timeHovered + (isHoveredOrFocused() ? graphics.partialTicks() : -graphics.partialTicks())));
+			float time = Math.max(0, Math.min(ANIM_TIME, timeHovered + (isHighlighted() ? graphics.partialTicks() : -graphics.partialTicks())));
 			float transparency = 0.5F - (time / ANIM_TIME) * 0.5F;
 			boolean locked = category != null && category.isLocked();
 
@@ -69,7 +69,7 @@ public class GuiButtonCategory extends Button {
 			graphics.pose().popMatrix();
 			graphics.pose().popMatrix();
 
-			if (isHoveredOrFocused()) {
+			if (isHighlighted()) {
 				parent.setTooltip(locked
 						? Component.translatable("patchouli.gui.lexicon.locked").withStyle(ChatFormatting.GRAY)
 						: name);
