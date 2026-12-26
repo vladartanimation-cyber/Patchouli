@@ -1,8 +1,8 @@
 package vazkii.patchouli.client.book.page;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 import vazkii.patchouli.client.book.gui.GuiBook;
@@ -36,7 +36,7 @@ public class PageImage extends PageWithText {
 		//graphics.setColor(1F, 1F, 1F, 1F);
 		//RenderSystem.enableBlend();
 		graphics.pose().scale(0.5F, 0.5F);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, images[index], x * 2 + 6, y * 2 + 6, 0, 0, 200, 200, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, images[index], x * 2 + 6, y * 2 + 6, 0, 0, 200, 200, 256, 256);
 		graphics.pose().scale(2F, 2F);
 
 		if (border) {
