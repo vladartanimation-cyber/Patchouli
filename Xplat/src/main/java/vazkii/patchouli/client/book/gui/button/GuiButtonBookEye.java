@@ -18,8 +18,8 @@ public class GuiButtonBookEye extends GuiButtonBook {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractContents(graphics, mouseX, mouseY, partialTicks);
+	protected void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 
 		if (!PersistentData.data.clickedVisualize && (ClientTicker.ticksInGame) % 20 < 10) {
 			graphics.text(parent.getMinecraft().font, "!", getX(), getY(), 0xFF3333, true);
