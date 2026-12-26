@@ -1,6 +1,5 @@
 package vazkii.patchouli.client.hud;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
@@ -20,7 +19,7 @@ public final class MultiblockProgressHud {
 
 	private MultiblockProgressHud() {}
 
-	public static void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public static void extractRenderState(GuiGraphicsExtractor graphics) {
 		MultiblockVisualizationHandler handler = MultiblockVisualizationHandler.INSTANCE;
 		if (!handler.hasMultiblock()) {
 			return;
@@ -29,7 +28,7 @@ public final class MultiblockProgressHud {
 		int waitTime = 40;
 		int fadeOutSpeed = 4;
 		int fullAnimTime = waitTime + 10;
-		float animTime = handler.getTimeComplete() + (handler.getTimeComplete() == 0 ? 0 : deltaTracker.getGameTimeDeltaPartialTick(false));
+		float animTime = handler.getTimeComplete() + (handler.getTimeComplete() == 0 ? 0 : graphics.partialTicks());
 
 		if (animTime > fullAnimTime) {
 			handler.setHasMultiblock(false);
