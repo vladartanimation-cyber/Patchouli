@@ -31,14 +31,14 @@ public class GuiButtonBookBookmark extends GuiButtonBook {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractContents(graphics, mouseX, mouseY, partialTicks);
+	protected void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 
 		BookEntry entry = bookmark == null ? null : bookmark.getEntry(book);
 		if (bookmark != null && entry != null) {
 			graphics.pose().pushMatrix();
 			graphics.pose().scale(0.5F, 0.5F);
-			int px = getX() * 2 + (isHoveredOrFocused() ? 6 : 2);
+			int px = getX() * 2 + (isHighlighted() ? 6 : 2);
 			int py = getY() * 2 + 2;
 			entry.getIcon().extractRenderState(graphics, px, py);
 
