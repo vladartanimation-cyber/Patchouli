@@ -28,11 +28,12 @@ public class GuiButtonEntry extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
+		float partialTicks = graphics.partialTicks();
 		if (!active) {
 			return;
 		}
-		if (isHoveredOrFocused()) {
+		if (isHighlighted()) {
 			timeHovered = Math.min(ANIM_TIME, timeHovered + ClientTicker.delta);
 		} else {
 			timeHovered = Math.max(0, timeHovered - ClientTicker.delta);
