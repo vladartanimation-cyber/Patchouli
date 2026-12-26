@@ -39,7 +39,7 @@ public class GuiButtonEntry extends Button {
 			timeHovered = Math.max(0, timeHovered - ClientTicker.delta);
 		}
 
-		float time = Math.max(0, Math.min(ANIM_TIME, timeHovered + (isHoveredOrFocused() ? partialTicks : -partialTicks)));
+		float time = Math.max(0, Math.min(ANIM_TIME, timeHovered + (isHighlighted() ? partialTicks : -partialTicks)));
 		float widthFract = time / ANIM_TIME;
 		boolean locked = entry.isLocked();
 
