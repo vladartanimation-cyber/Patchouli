@@ -15,7 +15,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -71,7 +70,7 @@ public record GhostBlockGeometry(BlockPos position, BlockState state, float alph
 		final float green = ARGB.greenFloat(color);
 		final float blue = ARGB.blueFloat(color);
 
-		final float trueAlpha = Mth.clamp(alpha, 0.1f, 1f);
+		final float trueAlpha = Math.clamp(alpha, 0.1f, 1f);
 
 		Matrix4f matrix = pose.pose();
 		Vector3f faceNormal = pose.transformNormal(quad.direction().getUnitVec3f(), new Vector3f());
