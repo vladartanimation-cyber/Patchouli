@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.Window;
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -24,7 +23,7 @@ public final class BookOverlayHud {
 
 	private BookOverlayHud() {}
 
-	public static void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public static void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		Player player = mc.player;
 		ItemStack bookStack = player.getMainHandItem();
