@@ -2,7 +2,7 @@ package vazkii.patchouli.client.book;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +25,7 @@ public sealed interface BookIcon permits BookIcon.StackIcon, BookIcon.TextureIco
 		@Override
 		public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y) {
 			//graphics.setColor(1F, 1F, 1F, 1F);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture(), x, y, 0, 0, 16, 16, 16, 16);
+			graphics.blit(GuiPipeline.TEXTURED, texture(), x, y, 0, 0, 16, 16, 16, 16);
 		}
 	}
 
