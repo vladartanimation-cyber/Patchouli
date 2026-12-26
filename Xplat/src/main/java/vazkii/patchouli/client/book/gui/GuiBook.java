@@ -12,7 +12,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
-import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
@@ -23,7 +22,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.patchouli.client.base.ClientTicker;
@@ -344,7 +342,7 @@ public abstract class GuiBook extends Screen {
 		} else if (event.key() == InputConstants.KEY_BACKSPACE) {
 			back(true);
 			return true;
-		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.handleRecipeKeybind(event.key(), event.scancode(), tooltipStack)) {
+		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.handleRecipeKeybind(event.key(), event.keycode(), tooltipStack)) {
 			return true;
 		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.isModLoaded("jei")
 				&& PatchouliJeiPlugin.handleRecipeKeybind(event, tooltipStack)) {
@@ -571,14 +569,7 @@ public abstract class GuiBook extends Screen {
 	}
 
 	public static void openWebLink(Screen prevScreen, String address) {
-		var mc = Minecraft.getInstance();
-		mc.gui.setScreen(new ConfirmLinkScreen(yes -> {
-			if (yes) {
-				Util.getPlatform().openUri(URI.create(address));
-			}
-
-			mc.gui.setScreen(prevScreen);
-		}, URI.create(address), false));
+		Screen.clickUrlAction(Minecraft.getInstance(), prevScreen, URI.create(address));
 	}
 
 	public void displayLexiconGui(GuiBook gui, boolean push) {
