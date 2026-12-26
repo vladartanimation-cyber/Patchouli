@@ -249,7 +249,7 @@ public abstract class GuiBook extends Screen {
 			}
 			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
 		} else if (tooltip != null && !tooltip.isEmpty()) {
-			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
 		}
 	}
 
@@ -264,7 +264,7 @@ public abstract class GuiBook extends Screen {
 	}
 
 	public static void drawFromTexture(GuiGraphicsExtractor graphics, Book book, int x, int y, int u, int v, int w, int h) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, book.bookTexture, x, y, u, v, w, h, 512, 256);
+		graphics.blit(GuiPipeline.TEXTURED, book.bookTexture, x, y, u, v, w, h, 512, 256);
 	}
 
 	@Override
@@ -559,13 +559,13 @@ public abstract class GuiBook extends Screen {
 	}
 
 	public static void drawPageFiller(GuiGraphicsExtractor graphics, Book book, int x, int y) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, book.fillerTexture, x + PAGE_WIDTH / 2 - 64, y + PAGE_HEIGHT / 2 - 74, 0, 0, 128, 128, 128, 128);
+		graphics.blit(GuiPipeline.TEXTURED, book.fillerTexture, x + PAGE_WIDTH / 2 - 64, y + PAGE_HEIGHT / 2 - 74, 0, 0, 128, 128, 128, 128);
 	}
 
 	public static void playBookFlipSound(Book book) {
 		if (ClientTicker.ticksInGame - lastSound > 6) {
 			SoundEvent sfx = PatchouliSounds.getSound(book.flipSound, PatchouliSounds.BOOK_FLIP);
-			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sfx, (float) (0.7 + Math.random() * 0.3)));
+			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sfx), (float) (0.7 + Math.random() * 0.3), 1.0F));
 			lastSound = ClientTicker.ticksInGame;
 		}
 	}
@@ -578,7 +578,7 @@ public abstract class GuiBook extends Screen {
 			}
 
 			mc.gui.setScreen(prevScreen);
-		}, address, false));
+		}, URI.create(address), false));
 	}
 
 	public void displayLexiconGui(GuiBook gui, boolean push) {
