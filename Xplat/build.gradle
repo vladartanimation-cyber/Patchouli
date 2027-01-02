@@ -9,21 +9,8 @@ neoForge {
     addModdingDependenciesTo sourceSets.test
 }
 
-repositories {
-    maven {
-        url = uri('https://repo.spongepowered.org/repository/maven-public/')
-    }
-}
-
-mixin {
-    // The Xplat source set owns patchouli_xplat.mixins.json and its reference map.
-    add sourceSets.main, 'patchouli.refmap.json'
-    config 'patchouli_xplat.mixins.json'
-}
-
 dependencies {
-    compileOnly 'org.spongepowered:mixin:0.8.7'
-    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+    compileOnly 'org.spongepowered:mixin:0.8.5'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.6.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
