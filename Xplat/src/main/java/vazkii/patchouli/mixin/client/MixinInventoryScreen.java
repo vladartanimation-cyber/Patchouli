@@ -6,11 +6,8 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.InventoryMenu;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,40 +21,43 @@ import vazkii.patchouli.common.book.BookRegistry;
 
 import java.util.List;
 
-@Mixin(InventoryScreen.class)
-public abstract class MixinInventoryScreen extends AbstractRecipeBookScreen<InventoryMenu> {
-	public MixinInventoryScreen(InventoryMenu menu, RecipeBookComponent<?> recipeBookComponent, Inventory playerInventory, Component title) {
-		super(menu, recipeBookComponent, playerInventory, title);
-	}
+@Mixin(AbstractRecipeBookScreen.class)
+public abstract class MixinInventoryScreen {
 
 	@Inject(at = @At("RETURN"), method = "init()V")
-	public void onGuiInitPost(CallbackInfo info) {
+	private void onGuiInitPost(CallbackInfo info) {
+		if (!((Object) this instanceof InventoryScreen screen)) {
+			return;
+		}
+
 		var bookID = Identifier.tryParse(PatchouliConfig.get().inventoryButtonBook());
 		Book book = BookRegistry.INSTANCE.books.get(bookID);
 		if (book == null) {
 			return;
 		}
 
+		AccessorScreen accessor = (AccessorScreen) this;
 		Renderable replaced = null;
 		Button replacement = null;
-		for (int i = 0; i < ((AccessorScreen) this).getRenderables().size(); i++) {
-			Renderable button = ((AccessorScreen) this).getRenderables().get(i);
+		for (int i = 0; i < accessor.getRenderables().size(); i++) {
+			Renderable button = accessor.getRenderables().get(i);
 			if (button instanceof ImageButton tex) {
 				replaced = button;
 				replacement = new GuiButtonInventoryBook(book, tex.getX(), tex.getY() - 1);
-				((AccessorScreen) this).getRenderables().set(i, replacement);
+				accessor.getRenderables().set(i, replacement);
 				break;
 			}
 		}
 
-		int i = children().indexOf(replaced);
+		List<? extends GuiEventListener> children = screen.children();
+		int i = children.indexOf(replaced);
 		if (i >= 0) {
-			((List<GuiEventListener>) children()).set(i, replacement);
+			((List<GuiEventListener>) children).set(i, replacement);
 		}
 
-		i = ((AccessorScreen) this).getNarratables().indexOf(replaced);
+		i = accessor.getNarratables().indexOf(replaced);
 		if (i >= 0) {
-			((AccessorScreen) this).getNarratables().set(i, replacement);
+			accessor.getNarratables().set(i, replacement);
 		}
 	}
 }
