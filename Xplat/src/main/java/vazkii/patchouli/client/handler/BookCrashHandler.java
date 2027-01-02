@@ -21,7 +21,8 @@ public class BookCrashHandler implements Supplier<String> {
 
 	public static void appendToCrashReport(SystemReport report) {
 		var mc = Minecraft.getInstance();
-		if (mc == null || !(mc.gui.screen() instanceof GuiBook)) {
+		// Crash reports can be created before the client GUI has been initialized.
+		if (mc == null || mc.gui == null || !(mc.gui.screen() instanceof GuiBook)) {
 			return;
 		}
 		try {
@@ -33,7 +34,11 @@ public class BookCrashHandler implements Supplier<String> {
 
 	@Override
 	public String get() {
-		Screen screen = Minecraft.getInstance().gui.screen();
+		Minecraft mc = Minecraft.getInstance();
+		if (mc == null || mc.gui == null) {
+			return "n/a";
+		}
+		Screen screen = mc.gui.screen();
 		if (!(screen instanceof GuiBook gui)) {
 			return "n/a";
 		}
