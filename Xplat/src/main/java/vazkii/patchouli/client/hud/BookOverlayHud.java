@@ -25,9 +25,13 @@ public final class BookOverlayHud {
 
 	public static void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
+		// HUD callbacks may occur before the player or client GUI exists during startup.
+		if (mc.player == null || mc.gui == null || mc.gui.screen() != null) {
+			return;
+		}
 		Player player = mc.player;
 		ItemStack bookStack = player.getMainHandItem();
-		if (mc.gui.screen() == null) {
+		{
 			Book book = ItemStackUtil.getBookFromStack(bookStack);
 
 			if (book != null) {
